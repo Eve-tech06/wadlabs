@@ -7,6 +7,8 @@ body,header,h1,section{
     border-style: dotted;
     border-color:turquoise;
     border-width: 2px;
+
+    
 }
 h1{
     /*long hand*/
@@ -18,7 +20,7 @@ h1{
     padding:10px;
     /*TRouBLe*/
     padding:5px 10px 13px 50px;
-    
+
     /*this applies to all the four margins*/
     margin:5px;
 }
