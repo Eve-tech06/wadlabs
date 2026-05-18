@@ -123,3 +123,45 @@ color: var(--col-sunset);
 letter-spacing: 2px;
 font-size: 0.95em; /* relative to the parent's font size*/
 }
+nav{
+    margin-top: 10px;
+
+}
+/* what selector is this*/
+nav ul{
+list-style: none;
+padding: 0;/* all padding top, bottom, left and right - 0*/
+margin:0;/*margins*/
+
+/*change the diplay of this element to flex*/
+display: flex;
+justify-content: center;
+gap: 10px;
+
+}
+/* what selector is this?*/
+/*what other way can we selecg our a tag given our elements in html */
+nav ul li a{
+    color: var(--col-bg-deep);
+    text-decoration: none;
+    font-size: 1.1em;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    /*what refions do each of the four padding areas have 
+    padding top?
+    padding-bottom? 
+    padding right?
+    padding left?
+    */
+    padding: 8px 18px;
+    border: 1px solid var(--col-cyan-light) ;
+    /*long hand border rule */
+    border-style: solid ;
+    border-color: var(--col-cyan-light);
+    border-radius:8px;
+}
+/* pseudo class selectors : hover, :root*/
+nav ul li a:hover{
+    background-color: var(--col-cyan);
+    border-color: var(col --col-pink-soft);
+}
