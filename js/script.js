@@ -140,10 +140,15 @@ let governors = [
  bbit_2b_students.forEach(function(student){
    console.log(student.name)
    });
+
    //@TODO: Show looping of objects
+   
    //getting the keys of an object as an array
   // console.log(student.keys())
+  console.log(Object.keys(student));
+
    //getting the values of an object as an array
-  // console.log(student.values())
-   //getting both keys and values of an object as an array
-   //console.log(student.entries())
+   console.log(Object.values(student));
+
+  //getting both keys and values of an object as an array
+   console.log(Object.entries(student));
