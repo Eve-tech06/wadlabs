@@ -116,15 +116,18 @@ let governors = [
         this.attendance = this.attendance + 1;
     }
  };
+
  //accessing items
  //student name
  console.log('My names is', 
     student.name, "my admission number is",
     student["admission number"]
     );
+
     //a method in the object
     student.addAttendance();//add attendance by 1
     console.log(student.attendance);//21
+
     //array of objects
     let bbit_2b_students = [
         {adm: 223251, name: "Blessing"},
@@ -132,10 +135,12 @@ let governors = [
         {adm: 222024, name: "Ambrose"},
         {adm:220941, name: "Neema"}
     ];
+
     //print out the names of all students in bbit 2b using a loop
     for(let index in bbit_2b_students ){
     console.log(bbit_2b_students[index]);
  }
+
  //forEach
  bbit_2b_students.forEach(function(student){
    console.log(student.name)
@@ -178,3 +183,49 @@ let governors = [
     //change its text
     aboutParagraph.textContent = "This text was changed!";
     aboutParagraph.style.color = "red";
+
+    //setting/setters - updating the page from js
+    
+    //via the DOM
+    previewImage.setAttribute("title","New Title of Image");
+    previewImage.setAttribute("alt","New alternate text for the image");
+    console.log(previewImage.alt);
+    console.log(previewImage.title);
+
+    //Event Handling - Events(user events - click, key events, scroll)
+
+    //get the elemnt of interest- button with an id of changeTextBtn
+    let changeTextBtn = document.querySelector("#changeTextBtn");
+    let demoText = document.querySelector("demoText");
+
+    //we are handling the click event for the button with an id of changeTextBtn
+    changeTextBtn.addEventListener("click",function(event){
+        console.log("someone clicked me!");
+        demoText.textContent = "I have been changed when you clicked";
+        demoText.style.color = "orange";
+        demoText.style.fontSize = "16px";
+ });
+
+ //use case 2
+ let highlightSectionsBtn = document.querySelector("#highlightSectionsBtn");
+ highlightSectionsBtn.addEventListener("click",function(event){
+    //one
+ document.querySelector("#about").classList.toggle("section-highlight");
+
+ //highlight all the sectionns
+ //document.querySelectorAll("section").classList.toggle("section-highlight");
+
+ document.querySelectorAll("section").forEach(function(section){
+    section.classList.toggle("section-highlight");
+ });
+});
+    
+//get the textbox with id nameInput
+document.querySelector("#nameInput").addEventListener("input",function(event){
+
+document.querySelector("#nameOutput").textContent = 
+"Hello " +document.querySelector("#nameInput").value + "!";
+});
+
+
+
