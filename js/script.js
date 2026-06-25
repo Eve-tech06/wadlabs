@@ -196,7 +196,7 @@ let governors = [
 
     //get the elemnt of interest- button with an id of changeTextBtn
     let changeTextBtn = document.querySelector("#changeTextBtn");
-    let demoText = document.querySelector("demoText");
+    let demoText = document.querySelector("#demoText");
 
     //we are handling the click event for the button with an id of changeTextBtn
     changeTextBtn.addEventListener("click",function(event){
@@ -228,7 +228,7 @@ document.querySelector("#nameOutput").textContent =
 });
 
 //case 4- character counter
-let gtaCommentTextArea = document.querySelector("commentInput");
+let gtaCommentTextArea = document.querySelector("#commentInput");
 let charCountParagraph = document.querySelector("#charCount");
 
 gtaCommentTextArea.addEventListener("input",function(e){
@@ -252,7 +252,7 @@ if(numberOfChars > 60){
 });
 
 //case 5 -keyboard events
-let keyOutputParagraph = document.querySelecto("#keyOutput");
+let keyOutputParagraph = document.querySelector("#keyOutput");
 //the event listener
 //when you press a key, anywhere on the page because
 //we've attached it to the entire page not just one element
@@ -262,10 +262,10 @@ document.addEventListener("keydown",function(event){
 });
 
 //case 6 -todo, wish list
-let wishListInput = document.querySelector("wishlistInput");
-let wishListButton= document.querySelector("wishlistForm button");
+let wishListInput = document.querySelector("#wishlistInput");
+let wishListButton= document.querySelector("#wishlistForm button");
 // <ul> </ul>
-let wishListItems = document.querySelector("wishlistItems");
+let wishListItems = document.querySelector("#wishlistItems");
 
 wishListButton.addEventListener("click", function(event){
     //prevent the form frrom being submitted
@@ -282,6 +282,11 @@ wishListButton.addEventListener("click", function(event){
         button.textContent = wishInputValue;
         li.textContent = wishInputValue;
 
+//we are going to add an event listener with the new dynamic element
+        button.addEventListener("click", event =>{
+            li.remove();
+        });
+
         li.appendChild(button)
 
         //we append the list to the UL
@@ -292,6 +297,73 @@ wishListButton.addEventListener("click", function(event){
         }
 });
 
+//case 6b - removing items from the wish list
+let deleteButtons = document.querySelectorAll("#wishlistItems button")
+//console.log(deleteButtons);
+
+//iterate a.k.a loop through the buttons
+deleteButtons.forEach(button => {
+    button.addEventListener("click", event =>{
+        //console.log("delete button clicked");
+        //how do we get the first list item in an unordered list
+        //given that the ul has an id of #wishlistItems
+        //#wishlistItems li
+        //#wishlistItems>li
+        //#wishlistItems li:first
+
+        //querySelector - returns the first matching
+        //let first_li = document.querySelector("#wishlistItems li");//first one
+        //first_li.remove();
+//for one or for many
+//@TODO, how do you use parent, parentElement
+        button.closest("li").remove();
+        //button.parentElement.remove();
+    });
+});
+
+//case 7 - submit form / validation
+//show what someone filled in the form
+let submitButton = document.querySelector("#feedbackForm button");
+let feedbackForm = document.querySelector("#feedbackForm")
+let feedbackOutput = document.querySelector("#feedbackOutput");//div
+feedbackForm.addEventListener("click", event =>{
+    //prevent the form from being submitted normally
+    event.preventDefault();
+    //console.log("submit button clicked");
+    //get the values filled in the form
+    const name = document.querySelector("#fanName");//name
+    const email = document.querySelector("#fanEmail");//email
+    const message = document.querySelector("#fanMessage");//message, textarea
+
+    feedbackOutput.innerHTML = 
+"<strong> Fan Feedback Submitted </strong> <br>"+
+"<p>Name: "+ name.value + "</p>" +
+"<p>Email: "+ email.value + "</p>" +
+"<p>Message: "+ message.value + "</p>" 
+
+//clear the form fields
+name.value = "";
+email.value = "";
+message.value = "";
+//add success styles
+feedbackOutput.classList.add('success-text');
+
+});
+
+//forgotten
+let resetBtn = document.querySelector("#resetBtn");
+resetBtn.addEventListener("click", event =>{
+    //undo the changed text
+    demoText.textContent =
+    "Click the button to modify this text using JavaScript.";
+    demoText.style.color = "white";
+    demoText.style.fontSize = "16px";//has no effect
+
+    //undo the highlight of the sections
+    document.querySelectorAll("section").forEach(function(section){
+    section.classList.remove("section-highlight");
+ });
+});
 
 
 
