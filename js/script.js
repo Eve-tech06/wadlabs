@@ -268,7 +268,7 @@ let wishListButton= document.querySelector("#wishlistForm button");
 let wishListItems = document.querySelector("#wishlistItems");
 
 wishListButton.addEventListener("click", function(event){
-    //prevent the form frrom being submitted
+    //prevent the form frorm being submitted
     event.preventDefault();
 
     //read whatever is in the wishListInput
